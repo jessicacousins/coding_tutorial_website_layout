@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeStart - Interactive Web Development Tutorial</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #3498db;
+        --secondary: #2c3e50;
+        --accent: #e74c3c;
+        --light: #ecf0f1;
+        --dark: #2c3e50;
+        --success: #2ecc71;
+        --warning: #f39c12;
+        --info: #9b59b6;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f8f9fa;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background-color: var(--dark);
+        color: white;
+        padding: 1rem 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+      }
+
+      .logo i {
+        margin-right: 10px;
+        color: var(--primary);
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+
+      nav ul li {
+        margin-left: 20px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+      }
+
+      nav ul li a:hover,
+      nav ul li a.active {
+        background-color: var(--primary);
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(
+            rgba(44, 62, 80, 0.9),
+            rgba(44, 62, 80, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80")
+            no-repeat center center/cover;
+        color: white;
+        padding: 5rem 0;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto 2rem;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: var(--primary);
+        color: white;
+        padding: 0.8rem 1.5rem;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .btn:hover {
+        background-color: #2980b9;
+        transform: translateY(-2px);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        margin-left: 1rem;
+      }
+
+      .btn-outline:hover {
+        background-color: var(--primary);
+        color: white;
+      }
+
+      /* Section Styles */
+      section {
+        padding: 4rem 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+        color: var(--dark);
+        margin-bottom: 1rem;
+      }
+
+      .section-title p {
+        max-width: 700px;
+        margin: 0 auto;
+        color: #666;
+      }
+
+      /* Tab Navigation */
+      .tab-nav {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .tab-btn {
+        background: none;
+        border: none;
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        cursor: pointer;
+        color: #666;
+        font-weight: 600;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+
+      .tab-btn:hover {
+        color: var(--primary);
+      }
+
+      .tab-btn.active {
+        color: var(--primary);
+      }
+
+      .tab-btn.active::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: var(--primary);
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Learning Cards */
+      .learning-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .card {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-header {
+        padding: 1.5rem;
+        background-color: var(--primary);
+        color: white;
+      }
+
+      .card-header h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .card-body {
+        padding: 1.5rem;
+      }
+
+      .card-body p {
+        margin-bottom: 1rem;
+        color: #555;
+      }
+
+      .card-footer {
+        padding: 1rem 1.5rem;
+        background-color: #f8f9fa;
+        border-top: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .card-footer a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      /* Interactive Editor */
+      .editor-container {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 2rem;
+      }
+
+      .editor-header {
+        background-color: var(--dark);
+        color: white;
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .editor-title {
+        font-weight: 600;
+      }
+
+      .editor-actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .editor-btn {
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        padding: 0.3rem 0.8rem;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+      }
+
+      .editor-btn:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .editor-body {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .code-editor {
+        flex: 1;
+        min-width: 300px;
+        border-right: 1px solid #eee;
+      }
+
+      .code-editor textarea {
+        width: 100%;
+        height: 300px;
+        padding: 1rem;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 14px;
+        border: none;
+        resize: none;
+        outline: none;
+      }
+
+      .preview {
+        flex: 1;
+        min-width: 300px;
+        padding: 1rem;
+        background-color: #f8f9fa;
+      }
+
+      .preview iframe {
+        width: 100%;
+        height: 300px;
+        border: 1px solid #ddd;
+        background: white;
+      }
+
+      /* Learning Styles */
+      .learning-styles {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .style-card {
+        flex: 1;
+        min-width: 250px;
+        background: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .style-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .style-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .visual-icon {
+        color: var(--primary);
+      }
+      .auditory-icon {
+        color: var(--accent);
+      }
+      .reading-icon {
+        color: var(--success);
+      }
+      .kinesthetic-icon {
+        color: var(--warning);
+      }
+
+      /* Challenges Section */
+      .challenges {
+        background-color: #f8f9fa;
+        padding: 4rem 0;
+      }
+
+      .challenge-card {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 2rem;
+      }
+
+      .challenge-header {
+        background-color: var(--secondary);
+        color: white;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .challenge-body {
+        padding: 1.5rem;
+      }
+
+      .challenge-description {
+        margin-bottom: 1.5rem;
+      }
+
+      .challenge-tasks {
+        margin-bottom: 1.5rem;
+      }
+
+      .challenge-tasks h4 {
+        margin-bottom: 0.5rem;
+        color: var(--dark);
+      }
+
+      .challenge-tasks ul {
+        list-style-position: inside;
+        color: #555;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--dark);
+        color: white;
+        padding: 3rem 0 1rem;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+      }
+
+      .footer-column {
+        flex: 1;
+        min-width: 250px;
+        margin-bottom: 2rem;
+      }
+
+      .footer-column h3 {
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+      }
+
+      .footer-column h3::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        width: 50px;
+        height: 2px;
+        background-color: var(--primary);
+      }
+
+      .footer-column ul {
+        list-style: none;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 0.8rem;
+      }
+
+      .footer-column ul li a {
+        color: #bbb;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-column ul li a:hover {
+        color: white;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 1rem;
+      }
+
+      .social-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: white;
+        transition: background-color 0.3s ease;
+      }
+
+      .social-links a:hover {
+        background-color: var(--primary);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #bbb;
+        font-size: 0.9rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-container {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        nav ul {
+          margin-top: 1rem;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        nav ul li {
+          margin: 5px;
+        }
+
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .editor-body {
+          flex-direction: column;
+        }
+
+        .code-editor {
+          border-right: none;
+          border-bottom: 1px solid #eee;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container header-container">
+        <div class="logo">
+          <i class="fas fa-code"></i>
+          CodeStart
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#html" class="nav-link">HTML</a></li>
+            <li><a href="#css" class="nav-link">CSS</a></li>
+            <li><a href="#javascript" class="nav-link">JavaScript</a></li>
+            <li><a href="#practice" class="nav-link">Practice</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <h1>Learn Web Development from Scratch</h1>
+        <p>
+          Master the fundamentals of HTML, CSS, and JavaScript through
+          interactive lessons and hands-on practice. Build your coding skills
+          with our professional, workplace-focused curriculum.
+        </p>
+        <a href="#html" class="btn">Start Learning</a>
+        <a href="#practice" class="btn btn-outline">View Challenges</a>
+      </div>
+    </section>
+
+    <!-- Learning Styles Section -->
+    <section class="container">
+      <div class="section-title">
+        <h2>Designed for All Learning Styles</h2>
+        <p>
+          Our curriculum accommodates different learning preferences to help you
+          understand concepts effectively
+        </p>
+      </div>
+
+      <div class="learning-styles">
+        <div class="style-card">
+          <div class="style-icon visual-icon">
+            <i class="fas fa-eye"></i>
+          </div>
+          <h3>Visual</h3>
+          <p>
+            Diagrams, color-coded syntax, and visual examples help you
+            understand concepts through imagery.
+          </p>
+        </div>
+
+        <div class="style-card">
+          <div class="style-icon auditory-icon">
+            <i class="fas fa-headphones"></i>
+          </div>
+          <h3>Auditory</h3>
+          <p>
+            Explanatory text that can be read aloud helps auditory learners
+            process information through listening.
+          </p>
+        </div>
+
+        <div class="style-card">
+          <div class="style-icon reading-icon">
+            <i class="fas fa-book"></i>
+          </div>
+          <h3>Reading/Writing</h3>
+          <p>
+            Detailed documentation, examples, and written explanations cater to
+            those who learn best through text.
+          </p>
+        </div>
+
+        <div class="style-card">
+          <div class="style-icon kinesthetic-icon">
+            <i class="fas fa-hand-pointer"></i>
+          </div>
+          <h3>Kinesthetic</h3>
+          <p>
+            Interactive coding exercises and hands-on projects let you learn by
+            doing and experimenting.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HTML Section -->
+    <section id="html" class="container">
+      <div class="section-title">
+        <h2>HTML: The Structure of the Web</h2>
+        <p>
+          Learn the foundation of web development with HTML, the markup language
+          that structures all web content.
+        </p>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="html-basics">Basics</button>
+        <button class="tab-btn" data-tab="html-elements">Elements</button>
+        <button class="tab-btn" data-tab="html-forms">Forms</button>
+        <button class="tab-btn" data-tab="html-practice">Practice</button>
+      </div>
+
+      <div class="tab-content active" id="html-basics">
+        <div class="learning-cards">
+          <div class="card">
+            <div class="card-header">
+              <h3>What is HTML?</h3>
+            </div>
+            <div class="card-body">
+              <p>
+                HTML (HyperText Markup Language) is the standard markup language
+                for creating web pages. It describes the structure of a web page
+                using elements and tags.
+              </p>
+              <p>
+                HTML elements tell the browser how to display the content,
+                including headings, paragraphs, links, images, and more.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-book-reader"></i> Reading</span>
+              <button
+                class="read-aloud"
+                data-text="HTML (HyperText Markup Language) is the standard markup language for creating web pages. It describes the structure of a web page using elements and tags. HTML elements tell the browser how to display the content, including headings, paragraphs, links, images, and more."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>HTML Document Structure</h3>
+            </div>
+            <div class="card-body">
+              <p>Every HTML document follows a basic structure:</p>
+              <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;My First Heading&lt;/h1&gt;
+    &lt;p&gt;My first paragraph.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-eye"></i> Visual</span>
+              <button
+                class="read-aloud"
+                data-text="Every HTML document follows a basic structure. It starts with a DOCTYPE declaration, followed by an HTML element that contains a head and a body section. The head contains meta information, and the body contains the visible content."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="html-elements">
+        <div class="learning-cards">
+          <div class="card">
+            <div class="card-header">
+              <h3>Common HTML Elements</h3>
+            </div>
+            <div class="card-body">
+              <p>
+                HTML uses tags to mark up elements. Here are some common ones:
+              </p>
+              <ul>
+                <li><strong>&lt;h1&gt; to &lt;h6&gt;</strong> - Headings</li>
+                <li><strong>&lt;p&gt;</strong> - Paragraph</li>
+                <li><strong>&lt;a&gt;</strong> - Link</li>
+                <li><strong>&lt;img&gt;</strong> - Image</li>
+                <li><strong>&lt;div&gt;</strong> - Container</li>
+                <li><strong>&lt;span&gt;</strong> - Inline container</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-book-reader"></i> Reading</span>
+              <button
+                class="read-aloud"
+                data-text="HTML uses tags to mark up elements. Common elements include headings from h1 to h6, paragraph tags, link tags, image tags, div containers, and span inline containers."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>HTML Attributes</h3>
+            </div>
+            <div class="card-body">
+              <p>
+                Attributes provide additional information about HTML elements:
+              </p>
+              <ul>
+                <li><strong>href</strong> - Specifies the URL for a link</li>
+                <li><strong>src</strong> - Specifies the source of an image</li>
+                <li>
+                  <strong>alt</strong> - Provides alternative text for images
+                </li>
+                <li>
+                  <strong>class</strong> - Specifies one or more class names
+                </li>
+                <li><strong>id</strong> - Specifies a unique id</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-book-reader"></i> Reading</span>
+              <button
+                class="read-aloud"
+                data-text="Attributes provide additional information about HTML elements. Common attributes include href for links, src for images, alt for alternative text, class for styling, and id for unique identification."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="html-forms">
+        <div class="learning-cards">
+          <div class="card">
+            <div class="card-header">
+              <h3>HTML Forms</h3>
+            </div>
+            <div class="card-body">
+              <p>
+                HTML forms are used to collect user input. The
+                <strong>&lt;form&gt;</strong> element is a container for
+                different types of input elements:
+              </p>
+              <ul>
+                <li>
+                  <strong>&lt;input&gt;</strong> - Text fields, checkboxes,
+                  radio buttons
+                </li>
+                <li>
+                  <strong>&lt;textarea&gt;</strong> - Multi-line text input
+                </li>
+                <li><strong>&lt;button&gt;</strong> - Clickable button</li>
+                <li><strong>&lt;select&gt;</strong> - Drop-down list</li>
+                <li>
+                  <strong>&lt;label&gt;</strong> - Label for form elements
+                </li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-book-reader"></i> Reading</span>
+              <button
+                class="read-aloud"
+                data-text="HTML forms are used to collect user input. The form element is a container for different types of input elements like text fields, checkboxes, radio buttons, text areas, buttons, select lists, and labels."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Form Example</h3>
+            </div>
+            <div class="card-body">
+              <pre><code>&lt;form action="/submit" method="post"&gt;
+  &lt;label for="name"&gt;Name:&lt;/label&gt;
+  &lt;input type="text" id="name" name="name"&gt;
+  
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email"&gt;
+  
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-eye"></i> Visual</span>
+              <button
+                class="read-aloud"
+                data-text="Here's an example of a simple HTML form. It includes a form element with an action and method, labels for accessibility, text and email input fields, and a submit button."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="html-practice">
+        <div class="editor-container">
+          <div class="editor-header">
+            <div class="editor-title">HTML Practice Editor</div>
+            <div class="editor-actions">
+              <button class="editor-btn" id="reset-html">
+                <i class="fas fa-redo"></i> Reset
+              </button>
+              <button class="editor-btn" id="run-html">
+                <i class="fas fa-play"></i> Run
+              </button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <div class="code-editor">
+              <textarea id="html-code">
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Page</title>
+</head>
+<body>
+  <h1>Welcome to My Website</h1>
+  <p>This is a paragraph of text.</p>
+  <a href="https://example.com">Visit Example</a>
+</body>
+</html></textarea
+              >
+            </div>
+            <div class="preview">
+              <iframe id="html-preview"></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3>Try This:</h3>
+            <ul>
+              <li>Change the heading text</li>
+              <li>Add a second paragraph</li>
+              <li>Add an image using the &lt;img&gt; tag</li>
+              <li>Create a link to your favorite website</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CSS Section -->
+    <section id="css" class="container">
+      <div class="section-title">
+        <h2>CSS: Styling the Web</h2>
+        <p>
+          Learn how to style and layout web pages with CSS (Cascading Style
+          Sheets) to create visually appealing websites.
+        </p>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="css-basics">Basics</button>
+        <button class="tab-btn" data-tab="css-selectors">Selectors</button>
+        <button class="tab-btn" data-tab="css-layout">Layout</button>
+        <button class="tab-btn" data-tab="css-practice">Practice</button>
+      </div>
+
+      <div class="tab-content active" id="css-basics">
+        <div class="learning-cards">
+          <div class="card">
+            <div class="card-header">
+              <h3>What is CSS?</h3>
+            </div>
+            <div class="card-body">
+              <p>
+                CSS (Cascading Style Sheets) is used to style and layout web
+                pages. It controls the colors, fonts, spacing, and positioning
+                of HTML elements.
+              </p>
+              <p>
+                CSS allows you to separate content (HTML) from presentation
+                (styling), making websites easier to maintain and more flexible.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-book-reader"></i> Reading</span>
+              <button
+                class="read-aloud"
+                data-text="CSS (Cascading Style Sheets) is used to style and layout web pages. It controls the colors, fonts, spacing, and positioning of HTML elements. CSS allows you to separate content from presentation, making websites easier to maintain."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>CSS Syntax</h3>
+            </div>
+            <div class="card-body">
+              <p>
+                CSS consists of style rules that are interpreted by the browser
+                and applied to elements in your document:
+              </p>
+              <pre><code>selector {
+  property: value;
+  property: value;
+}</code></pre>
+              <p>Example:</p>
+              <pre><code>p {
+  color: blue;
+  font-size: 16px;
+}</code></pre>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-eye"></i> Visual</span>
+              <button
+                class="read-aloud"
+                data-text="CSS consists of style rules that are interpreted by the browser. A style rule has a selector and a declaration block with properties and values. For example, to make all paragraphs blue and 16 pixels, you would write p, then curly braces, with color colon blue, and font-size colon 16 pixels."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="css-selectors">
+        <div class="learning-cards">
+          <div class="card">
+            <div class="card-header">
+              <h3>CSS Selectors</h3>
+            </div>
+            <div class="card-body">
+              <p>
+                Selectors are patterns used to select elements to which a set of
+                CSS rules are applied:
+              </p>
+              <ul>
+                <li>
+                  <strong>Element Selector</strong> - Selects all elements of a
+                  specific type (e.g., p, h1)
+                </li>
+                <li>
+                  <strong>Class Selector</strong> - Selects elements with a
+                  specific class (e.g., .classname)
+                </li>
+                <li>
+                  <strong>ID Selector</strong> - Selects elements with a
+                  specific id (e.g., #idname)
+                </li>
+                <li>
+                  <strong>Attribute Selector</strong> - Selects elements with a
+                  specific attribute (e.g., [type="text"])
+                </li>
+                <li>
+                  <strong>Pseudo-class Selector</strong> - Selects elements in a
+                  specific state (e.g., :hover, :active)
+                </li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-book-reader"></i> Reading</span>
+              <button
+                class="read-aloud"
+                data-text="Selectors are patterns used to select elements for styling. Types include element selectors for HTML elements, class selectors for elements with a specific class, ID selectors for unique elements, attribute selectors for elements with specific attributes, and pseudo-class selectors for elements in specific states."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Selector Examples</h3>
+            </div>
+            <div class="card-body">
+              <pre><code>/* Element selector */
+p {
+  color: blue;
+}
+
+/* Class selector */
+.highlight {
+  background-color: yellow;
+}
+
+/* ID selector */
+#main-header {
+  font-size: 24px;
+}
+
+/* Attribute selector */
+input[type="text"] {
+  border: 1px solid #ccc;
+}
+
+/* Pseudo-class selector */
+a:hover {
+  text-decoration: underline;
+}</code></pre>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-eye"></i> Visual</span>
+              <button
+                class="read-aloud"
+                data-text="Here are examples of different CSS selectors. Element selectors target HTML elements directly. Class selectors use a dot followed by the class name. ID selectors use a hash followed by the ID name. Attribute selectors target elements with specific attributes, and pseudo-class selectors target elements in specific states like hover."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="css-layout">
+        <div class="learning-cards">
+          <div class="card">
+            <div class="card-header">
+              <h3>CSS Box Model</h3>
+            </div>
+            <div class="card-body">
+              <p>
+                All HTML elements can be considered as boxes. The CSS box model
+                is essentially a box that wraps around every HTML element,
+                consisting of:
+              </p>
+              <ul>
+                <li><strong>Content</strong> - The content of the box</li>
+                <li>
+                  <strong>Padding</strong> - Clears space around the content
+                </li>
+                <li><strong>Border</strong> - A border around the padding</li>
+                <li>
+                  <strong>Margin</strong> - Clears space outside the border
+                </li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-book-reader"></i> Reading</span>
+              <button
+                class="read-aloud"
+                data-text="All HTML elements can be considered as boxes. The CSS box model wraps around every HTML element and consists of content, padding, border, and margin. Content is the actual content, padding clears space around content, border is a border around padding, and margin clears space outside the border."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>CSS Layout Techniques</h3>
+            </div>
+            <div class="card-body">
+              <p>CSS provides several methods for creating layouts:</p>
+              <ul>
+                <li><strong>Normal Flow</strong> - Default layout behavior</li>
+                <li>
+                  <strong>Flexbox</strong> - One-dimensional layout method
+                </li>
+                <li><strong>Grid</strong> - Two-dimensional layout system</li>
+                <li>
+                  <strong>Floats</strong> - Older method for positioning
+                  elements
+                </li>
+                <li>
+                  <strong>Positioning</strong> - Precise positioning of elements
+                </li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-book-reader"></i> Reading</span>
+              <button
+                class="read-aloud"
+                data-text="CSS provides several methods for creating layouts. Normal flow is the default behavior. Flexbox is a one-dimensional layout method. Grid is a two-dimensional layout system. Floats are an older method for positioning elements. Positioning allows precise placement of elements."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="css-practice">
+        <div class="editor-container">
+          <div class="editor-header">
+            <div class="editor-title">CSS Practice Editor</div>
+            <div class="editor-actions">
+              <button class="editor-btn" id="reset-css">
+                <i class="fas fa-redo"></i> Reset
+              </button>
+              <button class="editor-btn" id="run-css">
+                <i class="fas fa-play"></i> Run
+              </button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <div class="code-editor">
+              <textarea id="css-code">
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: white;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  color: #333;
+  text-align: center;
+}
+
+p {
+  line-height: 1.6;
+}</textarea
+              >
+            </div>
+            <div class="preview">
+              <iframe id="css-preview"></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3>Try This:</h3>
+            <ul>
+              <li>Change the background color of the body</li>
+              <li>Add a border to the container</li>
+              <li>Change the font family</li>
+              <li>Add a hover effect to the heading</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JavaScript Section -->
+    <section id="javascript" class="container">
+      <div class="section-title">
+        <h2>JavaScript: Adding Interactivity</h2>
+        <p>
+          Learn how to add dynamic behavior and interactivity to your websites
+          with JavaScript, the programming language of the web.
+        </p>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="js-basics">Basics</button>
+        <button class="tab-btn" data-tab="js-dom">DOM Manipulation</button>
+        <button class="tab-btn" data-tab="js-events">Event Handling</button>
+        <button class="tab-btn" data-tab="js-practice">Practice</button>
+      </div>
+
+      <div class="tab-content active" id="js-basics">
+        <div class="learning-cards">
+          <div class="card">
+            <div class="card-header">
+              <h3>What is JavaScript?</h3>
+            </div>
+            <div class="card-body">
+              <p>
+                JavaScript is a programming language that enables interactive
+                web pages and is an essential part of web applications.
+              </p>
+              <p>
+                Unlike HTML and CSS, which are markup and styling languages
+                respectively, JavaScript is a full-fledged programming language
+                that can:
+              </p>
+              <ul>
+                <li>Update and change both HTML and CSS</li>
+                <li>Calculate, manipulate and validate data</li>
+                <li>Respond to user events</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-book-reader"></i> Reading</span>
+              <button
+                class="read-aloud"
+                data-text="JavaScript is a programming language that enables interactive web pages. Unlike HTML and CSS, JavaScript is a full-fledged programming language that can update and change both HTML and CSS, calculate and manipulate data, and respond to user events."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>JavaScript Basics</h3>
+            </div>
+            <div class="card-body">
+              <p>
+                JavaScript has variables, data types, operators, and control
+                structures like other programming languages:
+              </p>
+              <pre><code>// Variables
+let name = "John";
+const age = 30;
+
+// Data types
+let number = 10;
+let text = "Hello";
+let isTrue = true;
+let array = [1, 2, 3];
+let object = {name: "John", age: 30};
+
+// Control structures
+if (age > 18) {
+  console.log("Adult");
+} else {
+  console.log("Minor");
+}</code></pre>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-eye"></i> Visual</span>
+              <button
+                class="read-aloud"
+                data-text="JavaScript has variables, data types, operators, and control structures. Variables can be declared with let or const. Data types include numbers, strings, booleans, arrays, and objects. Control structures like if-else statements allow for conditional logic."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="js-dom">
+        <div class="learning-cards">
+          <div class="card">
+            <div class="card-header">
+              <h3>DOM Manipulation</h3>
+            </div>
+            <div class="card-body">
+              <p>
+                The Document Object Model (DOM) is a programming interface for
+                HTML documents. JavaScript can:
+              </p>
+              <ul>
+                <li>
+                  <strong>Select elements</strong> - Using methods like
+                  getElementById, querySelector
+                </li>
+                <li>
+                  <strong>Change content</strong> - Using innerHTML, textContent
+                </li>
+                <li>
+                  <strong>Change styles</strong> - Using the style property
+                </li>
+                <li>
+                  <strong>Add/remove elements</strong> - Using createElement,
+                  appendChild, removeChild
+                </li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-book-reader"></i> Reading</span>
+              <button
+                class="read-aloud"
+                data-text="The Document Object Model or DOM is a programming interface for HTML documents. JavaScript can select elements using methods like getElementById and querySelector, change content using innerHTML and textContent, change styles using the style property, and add or remove elements using createElement, appendChild, and removeChild."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>DOM Examples</h3>
+            </div>
+            <div class="card-body">
+              <pre><code>// Select an element
+const element = document.getElementById("myId");
+
+// Change content
+element.textContent = "New content";
+
+// Change style
+element.style.color = "blue";
+element.style.fontSize = "20px";
+
+// Create a new element
+const newElement = document.createElement("div");
+newElement.textContent = "I'm new!";
+
+// Add to the document
+document.body.appendChild(newElement);</code></pre>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-eye"></i> Visual</span>
+              <button
+                class="read-aloud"
+                data-text="Here are examples of DOM manipulation. You can select an element using getElementById, change its content with textContent, modify its style with the style property, create new elements with createElement, and add them to the document with appendChild."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="js-events">
+        <div class="learning-cards">
+          <div class="card">
+            <div class="card-header">
+              <h3>Event Handling</h3>
+            </div>
+            <div class="card-body">
+              <p>
+                Events are actions that happen in the browser, such as clicking
+                a button or loading a page. JavaScript can respond to these
+                events:
+              </p>
+              <ul>
+                <li>
+                  <strong>Mouse Events</strong> - click, dblclick, mouseover,
+                  mouseout
+                </li>
+                <li>
+                  <strong>Keyboard Events</strong> - keydown, keyup, keypress
+                </li>
+                <li>
+                  <strong>Form Events</strong> - submit, change, focus, blur
+                </li>
+                <li><strong>Document Events</strong> - load, resize, scroll</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-book-reader"></i> Reading</span>
+              <button
+                class="read-aloud"
+                data-text="Events are actions that happen in the browser, such as clicking a button or loading a page. JavaScript can respond to mouse events like click and mouseover, keyboard events like keydown and keyup, form events like submit and change, and document events like load and resize."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Event Handling Examples</h3>
+            </div>
+            <div class="card-body">
+              <pre><code>// Add an event listener
+const button = document.getElementById("myButton");
+
+button.addEventListener("click", function() {
+  alert("Button clicked!");
+});
+
+// Alternatively, using onclick property
+button.onclick = function() {
+  console.log("Button clicked!");
+};
+
+// Event object
+button.addEventListener("click", function(event) {
+  console.log("Event type:", event.type);
+  console.log("Target element:", event.target);
+});</code></pre>
+            </div>
+            <div class="card-footer">
+              <span><i class="fas fa-eye"></i> Visual</span>
+              <button
+                class="read-aloud"
+                data-text="Here are examples of event handling. You can add event listeners with addEventListener, use the onclick property, or access the event object to get information about the event, such as its type and target element."
+              >
+                <i class="fas fa-volume-up"></i> Read Aloud
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="js-practice">
+        <div class="editor-container">
+          <div class="editor-header">
+            <div class="editor-title">JavaScript Practice Editor</div>
+            <div class="editor-actions">
+              <button class="editor-btn" id="reset-js">
+                <i class="fas fa-redo"></i> Reset
+              </button>
+              <button class="editor-btn" id="run-js">
+                <i class="fas fa-play"></i> Run
+              </button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <div class="code-editor">
+              <textarea id="js-code">
+// Get the button element
+const button = document.getElementById("changeColorBtn");
+
+// Add click event listener
+button.addEventListener("click", function() {
+  // Get the box element
+  const box = document.getElementById("colorBox");
+  
+  // Generate a random color
+  const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+  
+  // Change the background color of the box
+  box.style.backgroundColor = randomColor;
+  
+  // Update the text with the color value
+  document.getElementById("colorValue").textContent = randomColor;
+});</textarea
+              >
+            </div>
+            <div class="preview">
+              <iframe id="js-preview"></iframe>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3>Try This:</h3>
+            <ul>
+              <li>Change the event from click to mouseover</li>
+              <li>Add a reset button to change the color back</li>
+              <li>Add animation when the color changes</li>
+              <li>Display the RGB values instead of hex</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practice Section -->
+    <section id="practice" class="challenges">
+      <div class="container">
+        <div class="section-title">
+          <h2>Practice Challenges</h2>
+          <p>
+            Apply what you've learned with these hands-on coding challenges that
+            combine HTML, CSS, and JavaScript.
+          </p>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Challenge 1: Personal Portfolio Page</h3>
+            <span class="badge">Beginner</span>
+          </div>
+          <div class="challenge-body">
+            <div class="challenge-description">
+              <p>
+                Create a simple personal portfolio page with HTML and CSS.
+                Include a header, about section, skills section, and contact
+                form.
+              </p>
+            </div>
+            <div class="challenge-tasks">
+              <h4>Tasks:</h4>
+              <ul>
+                <li>
+                  Create a semantic HTML structure with header, main, and footer
+                </li>
+                <li>
+                  Style the page with CSS including colors, fonts, and spacing
+                </li>
+                <li>Add a contact form with name, email, and message fields</li>
+                <li>Make the page responsive for mobile devices</li>
+              </ul>
+            </div>
+            <a href="#" class="btn">Start Challenge</a>
+          </div>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Challenge 2: Interactive To-Do List</h3>
+            <span class="badge">Intermediate</span>
+          </div>
+          <div class="challenge-body">
+            <div class="challenge-description">
+              <p>
+                Build an interactive to-do list application using HTML, CSS, and
+                JavaScript. Users should be able to add, complete, and delete
+                tasks.
+              </p>
+            </div>
+            <div class="challenge-tasks">
+              <h4>Tasks:</h4>
+              <ul>
+                <li>Create an HTML form to add new tasks</li>
+                <li>Style the to-do list with CSS</li>
+                <li>Use JavaScript to add tasks to the list</li>
+                <li>Implement functionality to mark tasks as complete</li>
+                <li>Add a delete button for each task</li>
+                <li>Store tasks in local storage</li>
+              </ul>
+            </div>
+            <a href="#" class="btn">Start Challenge</a>
+          </div>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Challenge 3: Weather App</h3>
+            <span class="badge">Advanced</span>
+          </div>
+          <div class="challenge-body">
+            <div class="challenge-description">
+              <p>
+                Create a weather application that fetches data from a weather
+                API and displays current weather conditions and forecasts.
+              </p>
+            </div>
+            <div class="challenge-tasks">
+              <h4>Tasks:</h4>
+              <ul>
+                <li>Create a search form to enter a city name</li>
+                <li>Use JavaScript to fetch data from a weather API</li>
+                <li>
+                  Display current weather conditions (temperature, humidity,
+                  wind speed)
+                </li>
+                <li>Show a 5-day weather forecast</li>
+                <li>Add error handling for invalid city names</li>
+                <li>Style the app to look professional and modern</li>
+              </ul>
+            </div>
+            <a href="#" class="btn">Start Challenge</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>CodeStart</h3>
+            <p>
+              Learn web development fundamentals with our interactive tutorials
+              and hands-on practice exercises.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#html">HTML Tutorial</a></li>
+              <li><a href="#css">CSS Tutorial</a></li>
+              <li><a href="#javascript">JavaScript Tutorial</a></li>
+              <li><a href="#practice">Practice Challenges</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Resources</h3>
+            <ul>
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">Cheat Sheets</a></li>
+              <li><a href="#">Best Practices</a></li>
+              <li><a href="#">Community Forum</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Newsletter</h3>
+            <p>
+              Subscribe to our newsletter for the latest tutorials and updates.
+            </p>
+            <form>
+              <input type="email" placeholder="Your email address" required />
+              <button type="submit" class="btn">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>&copy; 2023 CodeStart. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Navigation functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const navLinks = document.querySelectorAll(".nav-link");
+        const sections = document.querySelectorAll("section");
+
+        // Smooth scrolling for navigation links
+        navLinks.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            // Remove active class from all links
+            navLinks.forEach((l) => l.classList.remove("active"));
+
+            // Add active class to clicked link
+            this.classList.add("active");
+
+            // Get the target section
+            const targetId = this.getAttribute("href");
+            const targetSection = document.querySelector(targetId);
+
+            // Scroll to the target section
+            window.scrollTo({
+              top: targetSection.offsetTop - 80,
+              behavior: "smooth",
+            });
+          });
+        });
+
+        // Update active navigation link on scroll
+        window.addEventListener("scroll", function () {
+          let current = "";
+
+          sections.forEach((section) => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+
+            if (pageYOffset >= sectionTop - 100) {
+              current = section.getAttribute("id");
+            }
+          });
+
+          navLinks.forEach((link) => {
+            link.classList.remove("active");
+            if (link.getAttribute("href").slice(1) === current) {
+              link.classList.add("active");
+            }
+          });
+        });
+
+        // Tab functionality
+        const tabBtns = document.querySelectorAll(".tab-btn");
+        const tabContents = document.querySelectorAll(".tab-content");
+
+        tabBtns.forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const tabId = this.getAttribute("data-tab");
+
+            // Remove active class from all buttons and contents
+            tabBtns.forEach((b) => b.classList.remove("active"));
+            tabContents.forEach((c) => c.classList.remove("active"));
+
+            // Add active class to clicked button and corresponding content
+            this.classList.add("active");
+            document.getElementById(tabId).classList.add("active");
+          });
+        });
+
+        // Read Aloud functionality
+        const readAloudBtns = document.querySelectorAll(".read-aloud");
+
+        readAloudBtns.forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const text = this.getAttribute("data-text");
+
+            // Stop any current speech
+            window.speechSynthesis.cancel();
+
+            // Create a new speech synthesis utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+
+            // Speak the text
+            window.speechSynthesis.speak(utterance);
+          });
+        });
+
+        // HTML Editor functionality
+        const htmlCode = document.getElementById("html-code");
+        const htmlPreview = document.getElementById("html-preview");
+        const resetHtmlBtn = document.getElementById("reset-html");
+        const runHtmlBtn = document.getElementById("run-html");
+
+        // Initial HTML code
+        const initialHtmlCode = `<!DOCTYPE html>
+<html>
+<head>
+  <title>My Page</title>
+</head>
+<body>
+  <h1>Welcome to My Website</h1>
+  <p>This is a paragraph of text.</p>
+  <a href="https://example.com">Visit Example</a>
+</body>
+</html>`;
+
+        // Update HTML preview
+        function updateHtmlPreview() {
+          const previewContent = htmlCode.value;
+          htmlPreview.srcdoc = previewContent;
+        }
+
+        // Reset HTML editor
+        resetHtmlBtn.addEventListener("click", function () {
+          htmlCode.value = initialHtmlCode;
+          updateHtmlPreview();
+        });
+
+        // Run HTML code
+        runHtmlBtn.addEventListener("click", updateHtmlPreview);
+
+        // Initialize HTML preview
+        updateHtmlPreview();
+
+        // CSS Editor functionality
+        const cssCode = document.getElementById("css-code");
+        const cssPreview = document.getElementById("css-preview");
+        const resetCssBtn = document.getElementById("reset-css");
+        const runCssBtn = document.getElementById("run-css");
+
+        // Initial CSS code
+        const initialCssCode = `body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: white;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  color: #333;
+  text-align: center;
+}
+
+p {
+  line-height: 1.6;
+}`;
+
+        // HTML content for CSS preview
+        const cssPreviewHtml = `<!DOCTYPE html>
+<html>
+<head>
+    <style id="preview-styles">
+        ${cssCode.value}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CSS Preview</h1>
+        <p>This is a preview of how your CSS styles will look when applied to HTML content. Try changing the CSS code to see the effects in real-time.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam auctor, nisl eget ultricies tincidunt, nisl nisl aliquam nisl, eget ultricies nisl nisl eget nisl.</p>
+    </div>
+</body>
+</html>`;
+
+        // Update CSS preview
+        function updateCssPreview() {
+          const styles = cssCode.value;
+          const updatedHtml = cssPreviewHtml.replace(
+            /<style id="preview-styles">[\s\S]*?<\/style>/,
+            `<style id="preview-styles">${styles}</style>`
+          );
+          cssPreview.srcdoc = updatedHtml;
+        }
+
+        // Reset CSS editor
+        resetCssBtn.addEventListener("click", function () {
+          cssCode.value = initialCssCode;
+          updateCssPreview();
+        });
+
+        // Run CSS code
+        runCssBtn.addEventListener("click", updateCssPreview);
+
+        // Initialize CSS preview
+        updateCssPreview();
+
+        // JavaScript Editor functionality
+        const jsCode = document.getElementById("js-code");
+        const jsPreview = document.getElementById("js-preview");
+        const resetJsBtn = document.getElementById("reset-js");
+        const runJsBtn = document.getElementById("run-js");
+
+        // Initial JavaScript code
+        const initialJsCode = `// Get the button element
+const button = document.getElementById("changeColorBtn");
+
+// Add click event listener
+button.addEventListener("click", function() {
+  // Get the box element
+  const box = document.getElementById("colorBox");
+  
+  // Generate a random color
+  const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+  
+  // Change the background color of the box
+  box.style.backgroundColor = randomColor;
+  
+  // Update the text with the color value
+  document.getElementById("colorValue").textContent = randomColor;
+});`;
+
+        // HTML content for JavaScript preview
+        const jsPreviewHtml = `<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            text-align: center;
+        }
+        #colorBox {
+            width: 200px;
+            height: 200px;
+            background-color: #3498db;
+            margin: 20px auto;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #1a252f;
+        }
+        #colorValue {
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Color Changer</h1>
+    <p>Click the button to change the box color:</p>
+    <div id="colorBox"></div>
+    <button id="changeColorBtn">Change Color</button>
+    <div id="colorValue">#3498db</div>
+    
+<script>
+    ${jsCode.value}
+<\/script>
+
+</body>
+</html>`;
+
+        // Update JavaScript preview
+        function updateJsPreview() {
+          const updatedHtml = jsPreviewHtml.replace(
+            /<script>[\s\S]*?<\/script>/,
+            `<script>${script}<\/script>`
+          );
+
+          jsPreview.srcdoc = updatedHtml;
+        }
+
+        // Reset JavaScript editor
+        resetJsBtn.addEventListener("click", function () {
+          jsCode.value = initialJsCode;
+          updateJsPreview();
+        });
+
+        // Run JavaScript code
+        runJsBtn.addEventListener("click", updateJsPreview);
+
+        // Initialize JavaScript preview
+        updateJsPreview();
+      });
+    </script>
+  </body>
+</html>
